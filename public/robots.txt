@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ayaantabani.github.io/AT-Tech/sitemap.xml

@@ -1,0 +1,75 @@
+import type { VercelRequest, VercelResponse } from '@vercel/node';
+import {
+  applyCors,
+  applyRateLimitHeaders,
+  handlePreflight,
+  readJsonBody,
+  readClientKey,
+  readText,
+  requireMethod,
+  sendData,
+  sendError,
+} from '../_lib/http';
+import { checkRateLimit } from '../_lib/rate-limit';
+import { getServiceClient } from '../_lib/supabase';
+import { normalizePagePath, validateSessionId } from '../_lib/validation';
+
+const RATE_LIMIT = { limit: 120, windowMs: 60 * 1000 };
+
+/**
+ * POST /api/track/pageview
+ * Stores an anonymous page view (path + random session id). Never stores IP
+ * addresses, names, emails, or precise locations.
+ */
+export default async function handler(
+  req: VercelRequest,
+  res: VercelResponse,
+): Promise<void> {
+  applyCors(req, res);
+  if (handlePreflight(req, res)) return;
+  if (!requireMethod(req, res, 'POST')) return;
+
+  const rate = checkRateLimit(
+    `pageview:${readClientKey(req)}`,
+    RATE_LIMIT.limit,
+    RATE_LIMIT.windowMs,
+  );
+  applyRateLimitHeaders(res, rate.retryAfterSeconds);
+  if (!rate.allowed) {
+    sendError(res, 429, 'rate_limited', 'Too many tracking requests.');
+    return;
+  }
+
+  const body = readJsonBody(req);
+  if (!body) {
+    sendError(res, 400, 'invalid_json', 'The request body must be valid JSON.');
+    return;
+  }
+  const path = normalizePagePath(body.path);
+  if (!path) {
+    sendError(res, 400, 'validation_failed', 'A valid page path is required.');
+    return;
+  }
+
+  const projectSlug = readText(body, 'projectSlug');
+  const sessionId = validateSessionId(body.sessionId);
+
+  const supabase = getServiceClient();
+  if (!supabase) {
+    sendError(res, 503, 'backend_not_configured', 'Analytics is not configured.');
+    return;
+  }
+
+  const { error } = await supabase.from('page_views').insert({
+    path,
+    project_slug: projectSlug || null,
+    session_id: sessionId,
+  });
+
+  if (error) {
+    sendError(res, 503, 'database_error', 'The page view could not be recorded.');
+    return;
+  }
+
+  sendData(res, 200, { recorded: true });
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="profile-title profile-desc">
+  <title id="profile-title">AT Tech portrait placeholder</title>
+  <desc id="profile-desc">A designed placeholder for Ayaan Tabani's profile photograph, featuring the AT monogram.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1016" />
+      <stop offset="0.55" stop-color="#0B141A" />
+      <stop offset="1" stop-color="#0A201D" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity="0.32" />
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#94A3B8" stroke-opacity="0.09" stroke-width="1" />
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.035" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)" />
+  <rect width="800" height="1000" fill="url(#grid)" />
+  <circle cx="660" cy="220" r="340" fill="url(#glow)" />
+
+  <g fill="none" stroke="#2DD4BF" stroke-opacity="0.18">
+    <circle cx="400" cy="470" r="286" />
+    <circle cx="400" cy="470" r="352" stroke-dasharray="2 10" />
+    <path d="M80 760 C 250 690, 550 690, 720 760" />
+    <path d="M80 790 C 250 720, 550 720, 720 790" stroke-opacity="0.1" />
+  </g>
+
+  <g fill="#2DD4BF">
+    <circle cx="114" cy="470" r="3" />
+    <circle cx="686" cy="470" r="3" />
+    <circle cx="400" cy="118" r="3" />
+  </g>
+
+  <rect x="28" y="28" width="744" height="944" rx="18" fill="none" stroke="#94A3B8" stroke-opacity="0.16" />
+
+  <text x="72" y="106" fill="#5EEAD4" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="5">AT TECH</text>
+  <text x="72" y="134" fill="#94A3B8" font-family="'Segoe UI', Arial, sans-serif" font-size="11" letter-spacing="3">SOFTWARE DEVELOPMENT</text>
+
+  <g text-anchor="middle">
+    <text x="400" y="558" fill="#E8EEF5" font-family="'Segoe UI', Arial, sans-serif" font-size="282" font-weight="700" letter-spacing="-18">AT</text>
+    <rect x="282" y="606" width="236" height="1" fill="#2DD4BF" fill-opacity="0.5" />
+    <text x="400" y="650" fill="#94A3B8" font-family="'Segoe UI', Arial, sans-serif" font-size="12" letter-spacing="5">AYAAN TABANI</text>
+  </g>
+
+  <g>
+    <text x="72" y="874" fill="#E8EEF5" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="0.5">Ayaan Tabani</text>
+    <text x="72" y="900" fill="#94A3B8" font-family="'Segoe UI', Arial, sans-serif" font-size="12" letter-spacing="2.4">SOFTWARE DEVELOPER</text>
+    <text x="72" y="938" fill="#5EEAD4" font-family="'Segoe UI', Arial, sans-serif" font-size="10" letter-spacing="2.2">PROFILE IMAGE PLACEHOLDER</text>
+  </g>
+
+  <g fill="none" stroke="#94A3B8" stroke-opacity="0.28">
+    <path d="M640 868h88v26h-88z" />
+    <path d="M640 906h88v6h-88z" stroke-opacity="0.12" />
+  </g>
+  <path d="M647 881h20M647 891h34" stroke="#2DD4BF" stroke-opacity="0.65" stroke-width="2" />
+
+  <rect width="800" height="1000" filter="url(#grain)" opacity="0.6" />
+</svg>
