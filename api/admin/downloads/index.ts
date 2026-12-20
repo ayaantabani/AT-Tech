@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { prepareAdmin } from '../../_lib/admin';
-import { summarizeDownloads, type DownloadRow } from '../../_lib/analytics';
-import { queryString, sendData, sendError } from '../../_lib/http';
-import { TRACKED_PROJECT_SLUGS } from '../../_lib/projects';
-import { parseDateRange, parsePagination } from '../../_lib/validation';
+import { prepareAdmin } from '../../_lib/admin.js';
+import { summarizeDownloads, type DownloadRow } from '../../_lib/analytics.js';
+import { queryString, sendData, sendError } from '../../_lib/http.js';
+import { TRACKED_PROJECT_SLUGS } from '../../_lib/projects.js';
+import { parseDateRange, parsePagination } from '../../_lib/validation.js';
 
 /** GET /api/admin/downloads - filtered events plus aggregated statistics. */
 export default async function handler(

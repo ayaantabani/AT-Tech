@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getServerEnv } from './env';
+import { getServerEnv } from './env.js';
 
 export type Handler = (req: VercelRequest, res: VercelResponse) => Promise<unknown> | unknown;
 

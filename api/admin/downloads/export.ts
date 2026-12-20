@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { prepareAdmin } from '../../_lib/admin';
-import { toCsv } from '../../_lib/csv';
-import { queryString, sendError } from '../../_lib/http';
-import { TRACKED_PROJECT_SLUGS } from '../../_lib/projects';
-import { parseDateRange } from '../../_lib/validation';
+import { prepareAdmin } from '../../_lib/admin.js';
+import { toCsv } from '../../_lib/csv.js';
+import { queryString, sendError } from '../../_lib/http.js';
+import { TRACKED_PROJECT_SLUGS } from '../../_lib/projects.js';
+import { parseDateRange } from '../../_lib/validation.js';
 
 /** GET /api/admin/downloads/export - CSV of the filtered download events. */
 export default async function handler(

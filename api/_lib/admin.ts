@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { requireAdmin, type AdminIdentity } from './auth';
+import { requireAdmin, type AdminIdentity } from './auth.js';
 import {
   applyCors,
   applyRateLimitHeaders,
@@ -8,9 +8,9 @@ import {
   readClientKey,
   requireMethod,
   sendError,
-} from './http';
-import { checkRateLimit } from './rate-limit';
-import { getServiceClient } from './supabase';
+} from './http.js';
+import { checkRateLimit } from './rate-limit.js';
+import { getServiceClient } from './supabase.js';
 
 export interface AdminContext {
   admin: AdminIdentity;

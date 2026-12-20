@@ -9,10 +9,10 @@ import {
   requireMethod,
   sendData,
   sendError,
-} from '../_lib/http';
-import { checkRateLimit } from '../_lib/rate-limit';
-import { getServiceClient } from '../_lib/supabase';
-import { normalizePagePath, validateSessionId } from '../_lib/validation';
+} from '../_lib/http.js';
+import { checkRateLimit } from '../_lib/rate-limit.js';
+import { getServiceClient } from '../_lib/supabase.js';
+import { normalizePagePath, validateSessionId } from '../_lib/validation.js';
 
 const RATE_LIMIT = { limit: 120, windowMs: 60 * 1000 };
 

@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { getServerEnv } from './env';
-import { sendError } from './http';
+import { getServerEnv } from './env.js';
+import { sendError } from './http.js';
 
 export interface AdminIdentity {
   id: string;

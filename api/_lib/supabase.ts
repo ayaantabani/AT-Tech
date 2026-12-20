@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { getServerEnv, isSupabaseConfigured } from './env';
+import { getServerEnv, isSupabaseConfigured } from './env.js';
 
 let cachedClient: SupabaseClient | null = null;
 let cachedKey = '';

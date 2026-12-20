@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getServerEnv } from './_lib/env';
-import { sendContactEmail } from './_lib/email';
+import { getServerEnv } from './_lib/env.js';
+import { sendContactEmail } from './_lib/email.js';
 import {
   applyCors,
   applyRateLimitHeaders,
@@ -10,14 +10,14 @@ import {
   requireMethod,
   sendData,
   sendError,
-} from './_lib/http';
-import { checkRateLimit } from './_lib/rate-limit';
-import { getServiceClient } from './_lib/supabase';
+} from './_lib/http.js';
+import { checkRateLimit } from './_lib/rate-limit.js';
+import { getServiceClient } from './_lib/supabase.js';
 import {
   isHoneypotFilled,
   parseContactInput,
   validateContactInput,
-} from './_lib/validation';
+} from './_lib/validation.js';
 
 const RATE_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
 const DUPLICATE_WINDOW_MS = 5 * 60 * 1000;

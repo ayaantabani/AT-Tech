@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { prepareAdmin } from '../_lib/admin';
+import { prepareAdmin } from '../_lib/admin.js';
 import {
   countByProject,
   dailyCounts,
@@ -8,8 +8,8 @@ import {
   startOfUtcDay,
   startOfUtcMonth,
   type DownloadRow,
-} from '../_lib/analytics';
-import { sendData, sendError } from '../_lib/http';
+} from '../_lib/analytics.js';
+import { sendData, sendError } from '../_lib/http.js';
 
 /** GET /api/admin/stats - real aggregates for the dashboard. */
 export default async function handler(

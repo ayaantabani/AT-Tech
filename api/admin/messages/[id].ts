@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { prepareAdmin } from '../../_lib/admin';
+import { prepareAdmin } from '../../_lib/admin.js';
 import {
   applyCors,
   handlePreflight,
@@ -7,8 +7,8 @@ import {
   queryString,
   sendData,
   sendError,
-} from '../../_lib/http';
-import { isUuid } from '../../_lib/validation';
+} from '../../_lib/http.js';
+import { isUuid } from '../../_lib/validation.js';
 
 /** PATCH /api/admin/messages/:id  { isRead: boolean } - mark read/unread. */
 async function markRead(req: VercelRequest, res: VercelResponse): Promise<void> {

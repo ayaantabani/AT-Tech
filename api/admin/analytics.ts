@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { prepareAdmin } from '../_lib/admin';
-import { dailyCounts, monthlyCounts } from '../_lib/analytics';
-import { sendData, sendError } from '../_lib/http';
+import { prepareAdmin } from '../_lib/admin.js';
+import { dailyCounts, monthlyCounts } from '../_lib/analytics.js';
+import { sendData, sendError } from '../_lib/http.js';
 
 interface PageViewRow {
   path: string;

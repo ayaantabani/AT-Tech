@@ -8,11 +8,11 @@ import {
   requireMethod,
   sendData,
   sendError,
-} from '../_lib/http';
-import { checkRateLimit } from '../_lib/rate-limit';
-import { getServiceClient } from '../_lib/supabase';
-import { projectNameFor, TRACKED_PROJECT_SLUGS } from '../_lib/projects';
-import { validateProjectSlug, validateSessionId } from '../_lib/validation';
+} from '../_lib/http.js';
+import { checkRateLimit } from '../_lib/rate-limit.js';
+import { getServiceClient } from '../_lib/supabase.js';
+import { projectNameFor, TRACKED_PROJECT_SLUGS } from '../_lib/projects.js';
+import { validateProjectSlug, validateSessionId } from '../_lib/validation.js';
 
 const RATE_LIMIT = { limit: 30, windowMs: 60 * 1000 };
 

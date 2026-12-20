@@ -1,11 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { prepareAdmin } from '../../_lib/admin';
-import { queryString, sendData, sendError } from '../../_lib/http';
+import { prepareAdmin } from '../../_lib/admin.js';
+import { queryString, sendData, sendError } from '../../_lib/http.js';
 import {
   parseDateRange,
   parsePagination,
   sanitizeSearch,
-} from '../../_lib/validation';
+} from '../../_lib/validation.js';
 
 const STATUS_FILTERS: Record<string, { column: string; value: string | boolean }> = {
   unread: { column: 'is_read', value: false },

@@ -1,4 +1,4 @@
-import type { ContactInput } from './validation';
+import type { ContactInput } from './validation.js';
 
 export interface EmailConfig {
   apiKey: string;
