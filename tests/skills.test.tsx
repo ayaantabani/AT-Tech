@@ -18,8 +18,8 @@ describe('skills page', () => {
 
     const expected: Record<string, string[]> = {
       'Frontend Development': ['React', 'TypeScript', 'Tailwind CSS'],
-      'Backend Development': ['Node.js', 'Laravel', 'PHP'],
-      'Programming Languages': ['Java', 'Python', 'PHP', 'JavaScript', 'TypeScript'],
+      'Backend Development': ['Node.js', 'Laravel', 'PHP', 'MongoDB'],
+      'Programming Languages': ['Java', 'Python', 'JavaScript', 'C++'],
       'Data & Machine Learning': ['Hadoop', 'Machine Learning', 'Tableau'],
     };
 
@@ -42,7 +42,7 @@ describe('skills page', () => {
       .flatMap((category) => category.items)
       .filter((item) => item.status === 'learning')
       .map((item) => item.name);
-    expect(learning.sort()).toEqual(['Hadoop', 'Machine Learning', 'Tableau']);
+    expect(learning.sort()).toEqual(['C++', 'Hadoop', 'Machine Learning', 'Tableau']);
 
     for (const name of learning) {
       const heading = screen.getByRole('heading', { level: 4, name });
@@ -62,12 +62,10 @@ describe('skills page', () => {
     }
   });
 
-  it('marks every level as unconfirmed', () => {
+  it('shows no unconfirmed level badges', () => {
     renderRoute('/skills');
 
-    const totalSkills = skills.reduce((total, category) => total + category.items.length, 0);
-    // Each skill gets a badge, plus one in the proficiency legend.
-    expect(screen.getAllByText('To confirm')).toHaveLength(totalSkills + 1);
+    expect(screen.queryByText('To confirm')).not.toBeInTheDocument();
   });
 
   it('shows the proficiency scale without percentage ratings', () => {

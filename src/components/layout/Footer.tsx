@@ -84,7 +84,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-line py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} AT Tech. All rights reserved. Created by Ayaan Tabani.
+            {'© '}{year}{' AT Tech. All rights reserved. Created by Ayaan Tabani.'}
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p>Built with React, TypeScript &amp; Tailwind CSS.</p>

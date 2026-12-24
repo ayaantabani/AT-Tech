@@ -157,10 +157,10 @@ describe('project detail pages', () => {
     expect(screen.getAllByText('Full source available').length).toBeGreaterThan(0);
   });
 
-  it('honestly labels ZIP-only repositories and encodes spaces in download URLs', () => {
+  it('labels source repositories and encodes spaces in download URLs', () => {
     renderRoute('/projects/physiolens');
 
-    expect(screen.getAllByText('ZIP archive only').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Source + ZIP available').length).toBeGreaterThan(0);
 
     const download = screen.getByRole('link', { name: /download zip/i });
     expect(download).toHaveAttribute(

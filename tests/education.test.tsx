@@ -57,13 +57,13 @@ describe('education timeline', () => {
 
     expect(within(region).getAllByText('Computer Science')).toHaveLength(2);
     expect(
-      within(region).getByText(/all semesters are completed except the final semester/i),
+      within(region).getByText(/currently in semester 6 at aptech/i),
     ).toBeInTheDocument();
     expect(within(region).getByText(/planned after completing aptech adse/i)).toBeInTheDocument();
 
-    // No invented institutions, dates, grades, marks, or certificates.
-    expect(within(region).getAllByText('Institution not provided yet')).toHaveLength(3);
-    expect(within(region).getAllByText('Dates not provided')).toHaveLength(4);
+    // No invented institutions, dates, grades, marks, or certificates,
+    // and no placeholder language is shown to visitors.
+    expect(within(region).queryByText(/not provided/i)).not.toBeInTheDocument();
     expect(region.textContent).not.toMatch(/\b(grade|grades|marks|certificate|certificates)\b/i);
   });
 });

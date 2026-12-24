@@ -18,15 +18,18 @@ describe('contact page', () => {
     expect(document.querySelector('a[href="mailto:ayaantabani606@gmail.com"]')).not.toBeNull();
     expect(document.querySelector('a[href="https://github.com/ayaantabani"]')).not.toBeNull();
 
-    // Mobile is plain text only: no tel:, WhatsApp, or chat links.
-    expect(screen.getAllByText('03282847956').length).toBeGreaterThanOrEqual(1);
-    expect(document.querySelector('a[href^="tel:"]')).toBeNull();
-    expect(document.querySelector('a[href^="https://wa.me"]')).toBeNull();
+    // Mobile and WhatsApp are real links with the +92 country code.
+    expect(screen.getAllByText('+92 328 2847956').length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('a[href="tel:+923282847956"]')).not.toBeNull();
+    expect(document.querySelector('a[href^="https://wa.me/923282847956"]')).not.toBeNull();
+    expect(
+      document.querySelector('a[href="https://www.fiverr.com/ayaantabani781"]'),
+    ).not.toBeNull();
 
     // LinkedIn stays hidden until a real URL exists.
     expect(screen.queryByText('LinkedIn')).not.toBeInTheDocument();
 
-    expect(screen.getAllByText('Coming soon').length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText('Coming soon')).not.toBeInTheDocument();
   });
 
   it('provides the extended inquiry form', () => {
