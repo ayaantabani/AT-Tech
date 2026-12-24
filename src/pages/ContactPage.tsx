@@ -1,8 +1,8 @@
 import type { ComponentType, SVGProps } from 'react';
-import { Briefcase, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { site } from '../config/site';
-import { getWhatsAppUrl, location, socials, whatsapp } from '../config/social-links';
+import { getWhatsAppUrl, location, socials } from '../config/social-links';
 import { services } from '../config/services';
 import { ContactForm } from '../components/contact/ContactForm';
 import { GitHubIcon, LinkedInIcon } from '../components/ui/BrandIcons';
@@ -94,25 +94,9 @@ export function ContactPage() {
   const subjectParam = searchParams.get('subject') ?? '';
   const service = services.find((item) => item.id === serviceId && item.enabled);
   const subject = service ? `Project inquiry - ${service.title}` : subjectParam;
-  const serviceProjectTypes: Record<string, string> = {
-    'business-website-development': 'Website development',
-    'personal-portfolio-websites': 'Portfolio website',
-    'landing-page-development': 'Landing page',
-    'responsive-website-development': 'Website development',
-    'react-application-development': 'React / frontend development',
-    'frontend-development': 'React / frontend development',
-    'api-integration': 'React / frontend development',
-    'website-bug-fixing': 'Bug fixing / improvements',
-    'website-performance-optimization': 'Bug fixing / improvements',
-    'existing-website-improvements': 'Bug fixing / improvements',
-    'website-maintenance': 'Website maintenance',
-    'technical-consultation': 'Technical consultation',
-  };
-  const projectType = service ? serviceProjectTypes[service.id] : undefined;
   const inquiryKey = `${serviceId}|${subjectParam}`;
 
   const github = socials.find((social) => social.id === 'github');
-  const fiverr = socials.find((social) => social.id === 'fiverr');
   const linkedin = socials.find((social) => social.id === 'linkedin');
   const whatsappUrl = getWhatsAppUrl();
 
@@ -128,13 +112,14 @@ export function ContactPage() {
       id: 'mobile',
       label: 'Mobile',
       value: site.contact.mobile,
-      href: 'tel:+923282847956',
+      href: '',
       Icon: Phone,
+      plain: true,
     },
     {
       id: 'whatsapp',
       label: 'WhatsApp',
-      value: '+92 328 2847956',
+      value: whatsapp.number || 'Coming soon',
       href: whatsappUrl,
       Icon: MessageCircle,
       external: true,
@@ -147,18 +132,6 @@ export function ContactPage() {
             value: shortUrl(linkedin.url),
             href: linkedin.url,
             Icon: LinkedInIcon,
-            external: true,
-          },
-        ]
-      : []),
-    ...(fiverr?.url
-      ? [
-          {
-            id: 'fiverr',
-            label: 'Fiverr',
-            value: shortUrl(fiverr.url),
-            href: fiverr.url,
-            Icon: Briefcase,
             external: true,
           },
         ]
@@ -187,7 +160,7 @@ export function ContactPage() {
     <>
       <PageMeta
         title="Contact | AT Tech"
-        description="Contact Ayaan Tabani at AT Tech by email, WhatsApp, Fiverr, or GitHub - or send a project inquiry through the contact form."
+        description="Contact Ayaan Tabani at AT Tech by email, mobile, or GitHub - or send a project inquiry through the contact form."
         path="/contact"
       />
 
@@ -210,8 +183,8 @@ export function ContactPage() {
               Direct channels
             </h2>
             <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
-              Reach me on any of these channels - email and WhatsApp are the fastest. I am
-              based in Karachi, Pakistan (PKT).
+              Unconfigured channels are marked instead of shown as pretend links. They become
+              active as soon as the real details are added.
             </p>
 
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -242,7 +215,7 @@ export function ContactPage() {
             </div>
             <ContactForm
               key={inquiryKey}
-              inquiry={subject ? { subject, key: inquiryKey, projectType } : null}
+              inquiry={subject ? { subject, key: inquiryKey } : null}
             />
           </div>
         </div>
