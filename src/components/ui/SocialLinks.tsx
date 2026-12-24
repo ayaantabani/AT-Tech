@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Briefcase } from 'lucide-react';
 import { socials } from '../../config/social-links';
 import type { SocialLinkId } from '../../types';
 import { cn } from '../../utils/cn';
@@ -8,6 +8,7 @@ import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 const socialIcons: Record<SocialLinkId, ComponentType<SVGProps<SVGSVGElement>>> = {
   github: GitHubIcon,
   linkedin: LinkedInIcon,
+  fiverr: Briefcase,
 };
 
 interface SocialLinksProps {

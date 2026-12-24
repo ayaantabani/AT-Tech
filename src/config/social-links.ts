@@ -3,16 +3,16 @@ import type { SocialLink } from '../types';
 /**
  * External profile links. Empty strings render as clearly marked
  * non-interactive "Soon" controls instead of fake links.
- * Replace the placeholders with real URLs before publishing.
  */
 export const socials: SocialLink[] = [
   { id: 'github', label: 'GitHub', url: 'https://github.com/ayaantabani' },
+  { id: 'fiverr', label: 'Fiverr', url: 'https://www.fiverr.com/ayaantabani781' },
   { id: 'linkedin', label: 'LinkedIn', url: '' }, // PENDING - hidden until the real profile URL is provided
 ];
 
 export const whatsapp = {
   /** International format, digits only, e.g. '923001234567'. Empty until provided. */
-  number: '', // PLACEHOLDER - add your WhatsApp number
+  number: '923282847956',
   /** Optional explicit chat URL. When empty and a number exists, wa.me is used. */
   chatUrl: '',
   message: 'Hi Ayaan, I found your portfolio and would like to discuss a project.',
@@ -20,7 +20,7 @@ export const whatsapp = {
 
 export const location = {
   /** Optional. Leave empty to hide the location card. */
-  label: '',
+  label: 'Karachi, Pakistan (PKT)',
 };
 
 function toDigits(value: string): string {

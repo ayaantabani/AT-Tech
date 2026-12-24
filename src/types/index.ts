@@ -56,6 +56,8 @@ export interface Project {
   requirements: string[];
   setup: ProjectSetupGroup[];
   challenges: ProjectChallenge[];
+  /** Ayaan's own role/contribution, stated honestly. */
+  role?: string;
   credits?: string;
   note?: string;
 }
@@ -104,10 +106,7 @@ export interface Skill {
   name: string;
   /** Whether the owner has already studied this or is learning it now. */
   status: SkillLearningStatus;
-  /**
-   * `null` means the owner has not confirmed a level yet. The UI shows
-   * "To confirm" instead of guessing.
-   */
+  /** `null` means no level badge is shown; the UI never guesses a level. */
   level: SkillLevel | null;
   usage: string;
   /** Optional project slug; links to /projects/:slug when the project exists. */
@@ -127,7 +126,7 @@ export interface NavItem {
   path: string;
 }
 
-export type SocialLinkId = 'github' | 'linkedin';
+export type SocialLinkId = 'github' | 'linkedin' | 'fiverr';
 
 export interface SocialLink {
   id: SocialLinkId;

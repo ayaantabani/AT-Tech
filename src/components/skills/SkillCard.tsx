@@ -34,7 +34,7 @@ export function SkillCard({ skill, className }: SkillCardProps) {
   const relatedProject = skill.project
     ? publicProjects.find((project) => project.slug === skill.project)
     : undefined;
-  const levelLabel = skill.level ? (levelLabels[skill.level] ?? skill.level) : 'To confirm';
+  const levelLabel = skill.level ? (levelLabels[skill.level] ?? skill.level) : null;
 
   return (
     <li
@@ -55,14 +55,16 @@ export function SkillCard({ skill, className }: SkillCardProps) {
             {statusLabels[skill.status]}
           </span>
         </div>
-        <span
-          className={cn(
-            'shrink-0 rounded-full border px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em]',
-            skill.level ? levelStyles[skill.level] : 'border-dashed border-line text-muted',
-          )}
-        >
-          {levelLabel}
-        </span>
+        {levelLabel && skill.level ? (
+          <span
+            className={cn(
+              'shrink-0 rounded-full border px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em]',
+              levelStyles[skill.level],
+            )}
+          >
+            {levelLabel}
+          </span>
+        ) : null}
       </div>
       <p className="mt-3 text-[12.5px] leading-relaxed text-muted">{skill.usage}</p>
       {relatedProject ? (

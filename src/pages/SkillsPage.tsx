@@ -42,7 +42,7 @@ export function SkillsPage() {
     <>
       <PageMeta
         title="Skills & Technologies | AT Tech"
-        description="Ayaan Tabani's technical skills across frontend, backend, programming languages, and data & machine learning - with proficiency levels only where confirmed."
+        description="Ayaan Tabani's technical skills across frontend, backend, programming languages, and data & machine learning."
         path="/skills"
       />
 
@@ -50,7 +50,7 @@ export function SkillsPage() {
         index="02"
         eyebrow="Skills"
         title="The tools I actually use."
-        description="An honest inventory of technologies from real development work and current study. Levels are confirmed by the owner, never generated, and there are no percentage ratings."
+        description="An honest inventory of technologies from real development work and current study. There are no percentage ratings - each skill shows how it is used."
         meta={[
           { label: 'Categories', value: String(skills.length) },
           { label: 'Listed skills', value: String(totalSkills) },
@@ -67,9 +67,6 @@ export function SkillsPage() {
                   Proficiency scale
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <span className="rounded-full border border-dashed border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                    To confirm
-                  </span>
                   {skillLevels.map((level) => (
                     <span
                       key={level.id}

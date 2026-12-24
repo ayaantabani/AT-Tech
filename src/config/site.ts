@@ -1,10 +1,8 @@
-import profileImage from '../assets/profile-placeholder.svg';
 import type { NavItem } from '../types';
 import { isPlaceholderEmail } from '../utils/mailto';
 
 /**
  * Identity, hero copy, and shared contact copy live here.
- * Replace the marked placeholders before publishing the site.
  */
 const contactEmail = 'ayaantabani606@gmail.com';
 
@@ -16,7 +14,7 @@ export const site = {
   title: 'AT Tech - Ayaan Tabani | Software Developer',
   description:
     'AT Tech is the professional portfolio of Ayaan Tabani, a Software Developer building modern web applications and practical software solutions with React, TypeScript, Node.js, and MongoDB.',
-  url: 'https://ayaantabani.github.io/AT-Tech/',
+  url: 'https://at-tech-portfolio.vercel.app/',
   availability: 'Open to freelance inquiries',
   hero: {
     eyebrow: 'AT Tech / Software Development',
@@ -32,16 +30,15 @@ export const site = {
       "Have a project, a role, or an idea worth discussing? Share a little context and I'll get back to you.",
     email: contactEmail,
     emailIsPlaceholder: isPlaceholderEmail(contactEmail),
-    /** Displayed as plain text only - never as a call or chat link. */
-    mobile: '03282847956',
+    mobile: '+92 328 2847956',
     freelanceNote:
       'Freelance and collaboration inquiries are welcome. Scope is agreed before any work begins.',
   },
   profile: {
     name: 'Ayaan Tabani',
-    image: profileImage,
-    alt: 'AT Tech profile image placeholder for Ayaan Tabani',
-    isPlaceholder: true,
+    image: 'https://avatars.githubusercontent.com/u/232192913?v=4',
+    alt: 'Ayaan Tabani, Software Developer at AT Tech',
+    isPlaceholder: false,
   },
 } as const;
 
