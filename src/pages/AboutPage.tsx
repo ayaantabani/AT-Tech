@@ -1,5 +1,4 @@
 import {
-  Award,
   BookOpen,
   Briefcase,
   GraduationCap,
@@ -8,7 +7,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { about } from '../config/about';
-import { achievements } from '../config/achievements';
 import { education } from '../config/education';
 import { experience, hasProfessionalExperience } from '../config/experience';
 import { site } from '../config/site';
@@ -56,7 +54,7 @@ export function AboutPage() {
         description={about.intro}
         meta={[
           { label: 'Role', value: site.role },
-          { label: 'Education', value: 'ADSE in progress' },
+          { label: 'Education', value: 'ADSE Semester 6, Aptech' },
           { label: 'Experience', value: 'Independent projects' },
         ]}
       />
@@ -75,7 +73,7 @@ export function AboutPage() {
             </div>
             <p className="mt-6 inline-flex items-center gap-2 text-[11px] text-muted">
               <MapPin className="h-3.5 w-3.5 text-accent/80" aria-hidden="true" />
-              Location not published yet
+              Karachi, Pakistan
             </p>
           </div>
 
@@ -146,8 +144,7 @@ export function AboutPage() {
               A structured timeline.
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">
-              Only confirmed details are listed. Missing institution names, dates, and results
-              are shown as not provided rather than guessed.
+              My education so far, including my current ADSE studies at Aptech in Karachi.
             </p>
           </div>
 
@@ -157,7 +154,7 @@ export function AboutPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
                     <GraduationCap className="h-3.5 w-3.5 text-accent/80" aria-hidden="true" />
-                    {record.period || 'Dates not provided'}
+                    {record.period || record.status}
                   </span>
                   <span
                     className={cn(
@@ -176,9 +173,9 @@ export function AboutPage() {
                     {record.field}
                   </p>
                 ) : null}
-                <p className="mt-1.5 text-sm text-content/85">
-                  {record.institution || 'Institution not provided yet'}
-                </p>
+                {record.institution ? (
+                  <p className="mt-1.5 text-sm text-content/85">{record.institution}</p>
+                ) : null}
                 {record.details ? (
                   <p className="mt-2 text-[13px] leading-relaxed text-muted">{record.details}</p>
                 ) : null}
@@ -260,75 +257,11 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="section-pad border-b border-line/70" aria-labelledby="achievements-heading">
-        <div className="container-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-accent">
-                04
-              </span>
-              <span className="h-px w-8 bg-accent/50" aria-hidden="true" />
-              <p className="eyebrow">Achievements &amp; certificates</p>
-            </div>
-            <h2
-              id="achievements-heading"
-              className="mt-5 text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.035em]"
-            >
-              Only real records.
-            </h2>
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">
-              Certificates and achievements appear here only after they have been earned and
-              verified.
-            </p>
-          </div>
-
-          {achievements.length > 0 ? (
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {achievements.map((achievement) => (
-                <li
-                  key={achievement.id}
-                  className="rounded-card border border-line bg-panel p-5"
-                >
-                  <Award className="h-4 w-4 text-accent/80" aria-hidden="true" />
-                  <h3 className="mt-3 text-sm font-semibold">{achievement.title}</h3>
-                  <p className="mt-1 text-xs text-muted">
-                    {[achievement.issuer, achievement.year].filter(Boolean).join(' - ')}
-                  </p>
-                  {achievement.url ? (
-                    <a
-                      href={achievement.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-block text-xs font-medium text-accent underline decoration-accent/30 underline-offset-4"
-                    >
-                      View credential
-                    </a>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="flex flex-col items-start justify-center rounded-card border border-dashed border-line bg-panel/50 p-8">
-              <span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised text-muted">
-                <Award className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <p className="mt-4 text-sm font-medium text-content">
-                Nothing listed yet
-              </p>
-              <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-muted">
-                Completed courses, certificates, and achievements will be added here as they are
-                finished.
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
-
       <section className="section-pad border-b border-line/70 bg-panel/30" aria-labelledby="principles-heading">
         <div className="container-shell">
           <div className="flex items-center gap-3">
             <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-accent">
-              05
+              04
             </span>
             <span className="h-px w-8 bg-accent/50" aria-hidden="true" />
             <p className="eyebrow">Working principles</p>

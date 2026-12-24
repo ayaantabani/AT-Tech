@@ -11,11 +11,11 @@ export const experience: ExperienceRecord[] = [
   {
     id: 'independent-development',
     role: 'Independent Projects & Practical Development',
-    organization: '',
+    organization: 'AT Tech (personal projects)',
     type: 'independent',
     period: 'Ongoing',
     description:
-      'Building personal and practical software projects while completing my software engineering diploma. This includes this portfolio and other web application work that is not yet public.',
+      'I am not currently employed. While completing my ADSE diploma at Aptech (Semester 6), I build personal projects under my own brand, AT Tech - including this portfolio.',
     highlights: [
       'Designing and building responsive web interfaces with React and TypeScript.',
       'Working with Node.js and MongoDB for server-side and data features.',

@@ -2,7 +2,7 @@ export const about = {
   eyebrow: 'About',
   title: 'A developer focused on useful, well-built software.',
   intro:
-    "I'm Ayaan Tabani, a Software Developer and the person behind AT Tech. I build modern web applications with an emphasis on clear interfaces, practical functionality, and code that can be maintained.",
+    "I'm Ayaan Tabani, a Software Developer based in Karachi, Pakistan, and an ADSE Semester 6 student at Aptech. I'm not currently employed - AT Tech is my personal brand, and I build personal projects under it while I study.",
   paragraphs: [
     'My work is centered on practical web development: understanding a real requirement, shaping it into a clear interface, and building it with a maintainable front end and a sensible data layer. I work mainly with React and TypeScript, and with Node.js and MongoDB on the server side.',
     "I'm continuing to strengthen my full-stack and product-development skills. My goal is simple: turn real requirements into software that people can use with confidence, and keep improving it after launch.",

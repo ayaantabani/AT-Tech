@@ -3,9 +3,8 @@ import type { EducationRecord } from '../types';
 /**
  * Education timeline, in chronological order (the About page renders the
  * array as-is). Add records here; keep institution/period empty when the
- * detail has not been provided - the UI shows an honest "Not provided yet"
- * label instead of a guess. Never add grades, marks, or certificates that
- * have not been verified.
+ * detail is unknown - the UI simply omits it instead of guessing. Never add
+ * grades, marks, or certificates that have not been verified.
  */
 export const education: EducationRecord[] = [
   {
@@ -15,7 +14,7 @@ export const education: EducationRecord[] = [
     institution: '',
     status: 'completed',
     period: '',
-    details: 'Completed. Institution, dates, and result have not been provided yet.',
+    details: 'Completed with a Computer Science focus.',
   },
   {
     id: 'intermediate',
@@ -24,7 +23,7 @@ export const education: EducationRecord[] = [
     institution: '',
     status: 'completed',
     period: '',
-    details: 'Completed. Institution, dates, and result have not been provided yet.',
+    details: 'Completed with a Computer Science focus.',
   },
   {
     id: 'aptech-adse',
@@ -33,7 +32,7 @@ export const education: EducationRecord[] = [
     status: 'in-progress',
     period: '',
     details:
-      'Currently in progress. All semesters are completed except the final semester.',
+      'Currently in Semester 6 at Aptech, Karachi.',
   },
   {
     id: 'bachelors-degree',

@@ -20,9 +20,8 @@ import plantpalAdmin from '../assets/projects/plantpal-admin.jpg';
  * GitHub (branch `main`). The ZIP archive names are exact - spaces are
  * URL-encoded in `download.url`.
  *
- * Repository structure:
- * - fantastic-octo-potato: full source + README + ZIP
- * - PhysioLens, karnel-travel-guide-main-, -PlantPal: ZIP archive only
+ * Repository structure: all four project repositories now contain the
+ * unpacked source, README, and the original ZIP archive.
  *
  * Credits from the bundled project READMEs are kept in `credits` where they
  * name other contributors.
@@ -131,8 +130,9 @@ export const projects: Project[] = [
           'bcrypt-hashed accounts in SQLite, role-gated pages, lockout after failed logins, and an audit log; demo passwords come from environment variables instead of being committed.',
       },
     ],
+    role: 'I maintain and organize this project repository under AT Tech and present it in this portfolio. It was originally built by Sheikh Maaz Abdullah (see project credits below), so I do not claim sole authorship; my contribution is keeping the code, documentation and presentation in order.',
     credits:
-      'Group project for the Aptech ADSE Big Data eProject. Presented by AT Tech.',
+      'Original author: Sheikh Maaz Abdullah (Aptech ADSE Big Data eProject). Presented by AT Tech with original credits preserved.',
   },
   {
     id: 'physiolens',
@@ -168,8 +168,8 @@ export const projects: Project[] = [
       live: '',
     },
     linksNote:
-      'The repository contains only the downloadable ZIP archive; the source is not browsable on GitHub.',
-    repositoryNote: 'ZIP archive only',
+      'The repository contains the full source code, README, and the downloadable ZIP archive.',
+    repositoryNote: 'Source + ZIP available',
     download: {
       fileName: 'physiolens-main design by ATtech.zip',
       url: 'https://raw.githubusercontent.com/ayaantabani/PhysioLens/main/physiolens-main%20design%20by%20ATtech.zip',
@@ -214,7 +214,8 @@ export const projects: Project[] = [
           'The project is presented as a self-awareness tool, not a medical device, and it deliberately does not claim blood pressure or SpO2.',
       },
     ],
-    credits: 'Group project developed collaboratively. Presented by AT Tech.',
+    role: 'I maintain and organize this project repository under AT Tech and present it in this portfolio. It was originally built by Sheikh Maaz Abdullah (see project credits below), so I do not claim sole authorship; my contribution is keeping the code, documentation and presentation in order.',
+    credits: 'Built and exhibited by Sheikh Maaz Abdullah. Presented by AT Tech with original credits preserved.',
   },
   {
     id: 'karnel-travel-guide',
@@ -261,8 +262,8 @@ export const projects: Project[] = [
       live: '',
     },
     linksNote:
-      'The repository contains only the downloadable ZIP archive; the source is not browsable on GitHub.',
-    repositoryNote: 'ZIP archive only',
+      'The repository contains the full source code, README, and the downloadable ZIP archive.',
+    repositoryNote: 'Source + ZIP available',
     download: {
       fileName: 'karnel-travel-guide-main design by ATtech.zip',
       url: 'https://raw.githubusercontent.com/ayaantabani/karnel-travel-guide-main-/main/karnel-travel-guide-main%20design%20by%20ATtech.zip',
@@ -310,7 +311,8 @@ export const projects: Project[] = [
           'GUID-based unique filenames in wwwroot, path management in one place, and old-file cleanup on edit.',
       },
     ],
-    credits: 'Group project from the Aptech ADSE programme. Presented by AT Tech.',
+    role: 'I maintain and organize this project repository under AT Tech and present it in this portfolio. It was originally built by Sheikh Maaz Abdullah (see project credits below), so I do not claim sole authorship; my contribution is keeping the code, documentation and presentation in order.',
+    credits: 'Original author: Sheikh Maaz Abdullah (Aptech ADSE programme). Presented by AT Tech with original credits preserved.',
   },
   {
     id: 'plantpal',
@@ -351,8 +353,8 @@ export const projects: Project[] = [
       live: '',
     },
     linksNote:
-      'The repository contains only the downloadable ZIP archive. No APK or live demo is published.',
-    repositoryNote: 'ZIP archive only',
+      'The repository contains the full source code and the downloadable ZIP archive. No APK or live demo is published yet.',
+    repositoryNote: 'Source + ZIP available',
     download: {
       fileName: 'plantpal-main design by ATtech.zip',
       url: 'https://raw.githubusercontent.com/ayaantabani/-PlantPal/main/plantpal-main%20design%20by%20ATtech.zip',
@@ -381,7 +383,8 @@ export const projects: Project[] = [
       },
     ],
     challenges: [],
-    credits: 'Group project by Team StackStorm. Presented by AT Tech.',
+    role: 'I maintain and organize this project repository under AT Tech and present it in this portfolio. It was originally built by Team StackStorm (see project credits below), so I do not claim sole authorship; my contribution is keeping the code, documentation and presentation in order.',
+    credits: 'Original team: Team StackStorm. Presented by AT Tech with original credits preserved.',
   },
   {
     id: 'at-tech-portfolio',
@@ -404,20 +407,20 @@ export const projects: Project[] = [
       'Responsive layouts verified from small phones to wide desktops',
       'Automated unit, component, routing, and accessibility-structure tests',
     ],
-    status: 'in-development',
-    statusLabel: 'In Development',
+    status: 'completed',
+    statusLabel: 'Live',
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Vitest'],
     image: '',
-    imageAlt: 'AT Tech portfolio preview placeholder',
+    imageAlt: 'AT Tech portfolio website',
     screenshots: [],
-    featured: false,
+    featured: true,
     links: {
-      github: '',
-      live: '',
+      github: 'https://github.com/ayaantabani/AT-Tech',
+      live: 'https://at-tech-portfolio.vercel.app/',
     },
     linksNote:
-      'Repository and live demo links will be published once they are available.',
-    repositoryNote: 'Not published yet',
+      'This portfolio is live. The full source code is available in the GitHub repository.',
+    repositoryNote: 'Full source available',
     requirements: ['Node.js 22.12+ or 24 LTS', 'npm 10+'],
     setup: [
       {
@@ -436,7 +439,7 @@ export const projects: Project[] = [
         challenge:
           'A portfolio can easily drift into claims that are not verifiable, such as skill percentages or completed product features.',
         solution:
-          'All content lives in typed configuration files. Unconfirmed skill levels stay empty and render as "To confirm", and project copy only describes what has been built and checked.',
+          'All content lives in typed configuration files, and project copy only describes what has been built and checked - including honest role and credit notes on every project.',
       },
       {
         title: 'Theme flash on load',
@@ -453,8 +456,8 @@ export const projects: Project[] = [
           'The form uses an optional form-service endpoint from environment configuration and otherwise opens a pre-filled email draft, stating clearly that the website did not send anything.',
       },
     ],
-    credits: 'Designed and built by AT Tech.',
-    note: 'Active development. Links to the repository and deployed site will be added when they exist.',
+    role: 'This is my own project: I designed and built this portfolio under AT Tech and maintain it myself.',
+    credits: 'Designed and built by Ayaan Tabani (AT Tech).',
   },
 ];
 

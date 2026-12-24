@@ -67,6 +67,12 @@ export const skills: SkillCategory[] = [
         level: null,
         usage: 'Server-side scripting for web applications.',
       },
+      {
+        name: 'MongoDB',
+        status: 'studied',
+        level: null,
+        usage: 'Document database used with Node.js for server-side data features.',
+      },
     ],
   },
   {
@@ -88,23 +94,16 @@ export const skills: SkillCategory[] = [
         usage: 'Programming language for scripting and back-end work.',
       },
       {
-        name: 'PHP',
-        status: 'studied',
-        level: null,
-        usage: 'Server-side web development.',
-      },
-      {
         name: 'JavaScript',
         status: 'studied',
         level: null,
         usage: 'Browser and Node.js development.',
       },
       {
-        name: 'TypeScript',
-        status: 'studied',
+        name: 'C++',
+        status: 'learning',
         level: null,
-        usage: 'Typed superset of JavaScript for application code.',
-        project: 'at-tech-portfolio',
+        usage: 'Currently learning with a practical, project-first approach.',
       },
     ],
   },
@@ -137,7 +136,7 @@ export const skills: SkillCategory[] = [
 ];
 
 export const skillNote =
-  'No percentage ratings. Levels are marked "To confirm" until the owner verifies them, and only technologies used in real work are listed.';
+  'No percentage ratings. Only technologies used in real work or current study are listed, with a note on how each one is used.';
 
 export const skillLevels = [
   { id: 'beginner', label: 'Beginner' },
