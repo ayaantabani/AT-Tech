@@ -7,7 +7,7 @@ import type { SocialLink } from '../types';
 export const socials: SocialLink[] = [
   { id: 'github', label: 'GitHub', url: 'https://github.com/ayaantabani' },
   { id: 'fiverr', label: 'Fiverr', url: 'https://www.fiverr.com/ayaantabani781' },
-  { id: 'linkedin', label: 'LinkedIn', url: '' }, // PENDING - hidden until the real profile URL is provided
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/ayaan-tabani-956374377/' },
 ];
 
 export const whatsapp = {
