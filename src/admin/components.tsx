@@ -20,8 +20,15 @@ export function SectionTitle({
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 className="font-display text-2xl font-medium tracking-[-0.025em]">{title}</h2>
-        {description ? <p className="mt-1.5 text-[13px] text-muted">{description}</p> : null}
+        <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-accent" />
+        <h2 className="font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.025em]">
+          {title}
+        </h2>
+        {description ? (
+          <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted">
+            {description}
+          </p>
+        ) : null}
       </div>
       {action}
     </div>
@@ -40,12 +47,22 @@ export function StatCard({
   icon?: LucideIcon;
 }) {
   return (
-    <div className="rounded-card border border-line bg-panel p-5">
+    <div className="group relative overflow-hidden rounded-card border border-line bg-panel p-5 shadow-soft transition-colors hover:border-accent/35">
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent/70 via-accent/25 to-transparent"
+      />
       <div className="flex items-start justify-between gap-3">
-        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">{label}</p>
-        {Icon ? <Icon className="h-4 w-4 shrink-0 text-accent/80" aria-hidden="true" /> : null}
+        <p className="pt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+          {label}
+        </p>
+        {Icon ? (
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+            <Icon className="h-4 w-4" aria-hidden="true" />
+          </span>
+        ) : null}
       </div>
-      <p className="mt-3 font-display text-[1.9rem] font-semibold leading-none tracking-[-0.03em]">
+      <p className="mt-3 break-words font-display text-[1.9rem] font-semibold leading-tight tracking-[-0.03em]">
         {value}
       </p>
       {hint ? <p className="mt-2 text-[11px] leading-relaxed text-muted">{hint}</p> : null}
@@ -66,7 +83,7 @@ export function Badge({ children, tone = 'muted' }: { children: ReactNode; tone?
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em]',
+        'inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.12em]',
         badgeTones[tone],
       )}
     >
@@ -87,11 +104,19 @@ export function BarChart({
   formatLabel?: (label: string) => string;
 }) {
   const max = Math.max(1, ...data.map((item) => item.count));
+  const total = data.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <figure className="rounded-card border border-line bg-panel p-5">
-      <figcaption className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-        {title}
+    <figure className="rounded-card border border-line bg-panel p-5 shadow-soft">
+      <figcaption className="flex items-center justify-between gap-3">
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+          {title}
+        </span>
+        {data.length > 0 ? (
+          <span className="rounded-full border border-line bg-raised px-2 py-0.5 font-mono text-[10px] text-muted">
+            Total {total}
+          </span>
+        ) : null}
       </figcaption>
       {data.length === 0 ? (
         <p className="mt-4 text-xs text-muted">{emptyLabel}</p>
@@ -100,14 +125,14 @@ export function BarChart({
           {data.map((item) => (
             <li
               key={item.label}
-              className="grid grid-cols-[minmax(64px,auto)_1fr_auto] items-center gap-3 text-[11px]"
+              className="grid grid-cols-[minmax(72px,auto)_1fr_auto] items-center gap-3 rounded-btn px-2 py-1.5 text-[11.5px] transition-colors hover:bg-raised/70"
             >
               <span className="truncate font-mono text-muted">
                 {formatLabel ? formatLabel(item.label) : item.label}
               </span>
               <span className="h-2 overflow-hidden rounded-full bg-raised" aria-hidden="true">
                 <span
-                  className="block h-full rounded-full bg-accent transition-[width]"
+                  className="block h-full rounded-full bg-gradient-to-r from-accent/70 to-accent transition-[width] duration-500"
                   style={{ width: `${(item.count / max) * 100}%` }}
                 />
               </span>
@@ -130,8 +155,8 @@ export function EmptyState({
   icon?: LucideIcon;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-card border border-dashed border-line bg-panel/50 px-6 py-14 text-center">
-      <span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised text-muted">
+    <div className="flex flex-col items-center justify-center rounded-card border border-dashed border-line bg-panel/60 px-6 py-14 text-center shadow-soft">
+      <span className="grid h-12 w-12 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-accent">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <h3 className="mt-4 text-sm font-semibold">{title}</h3>
@@ -142,7 +167,7 @@ export function EmptyState({
 
 export function LoadingBlock({ label = 'Loading…' }: { label?: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-card border border-line bg-panel p-6 text-sm text-muted">
+    <div className="flex items-center gap-3 rounded-card border border-line bg-panel p-6 text-sm text-muted shadow-soft">
       <span
         className="h-4 w-4 animate-spin rounded-full border-2 border-line border-t-accent"
         aria-hidden="true"

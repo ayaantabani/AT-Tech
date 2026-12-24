@@ -12,7 +12,9 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase } from './lib/supabase';
 import { clearAdminDataCache } from './lib/adminDataCache';
 import { clearAdminVerification } from './lib/adminVerification';
+import { ShieldCheck } from 'lucide-react';
 import { Button } from '../components/ui/Button';
+import { site } from '../config/site';
 
 type AuthStatus = 'loading' | 'signed-in' | 'signed-out';
 
@@ -143,8 +145,27 @@ export function AdminLogin() {
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <div className="rounded-card border border-line bg-panel p-6 shadow-soft sm:p-8">
-        <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-accent">AT Tech</p>
+      <div className="rounded-card border border-line bg-panel p-6 shadow-lift sm:p-8">
+        <div className="flex items-center justify-between gap-3">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-accent">
+            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="flex items-center gap-2.5">
+            <img
+              src={site.profile.image}
+              alt=""
+              className="h-9 w-9 rounded-full border border-accent/30 object-cover"
+              loading="lazy"
+            />
+            <span className="text-left">
+              <span className="block text-[13px] font-semibold leading-tight">{site.owner}</span>
+              <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-accent">
+                Admin
+              </span>
+            </span>
+          </span>
+        </div>
+        <p className="mt-6 font-mono text-[9px] uppercase tracking-[0.18em] text-accent">AT Tech</p>
         <h1 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em]">
           Admin dashboard
         </h1>

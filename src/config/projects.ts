@@ -410,9 +410,11 @@ export const projects: Project[] = [
     status: 'completed',
     statusLabel: 'Live',
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Vitest'],
-    image: '',
-    imageAlt: 'AT Tech portfolio website',
-    screenshots: [],
+    image: '/og-image.png',
+    imageAlt: 'AT Tech portfolio website preview',
+    screenshots: [
+      { src: '/og-image.png', alt: 'AT Tech portfolio website preview' },
+    ],
     featured: true,
     links: {
       github: 'https://github.com/ayaantabani/AT-Tech',

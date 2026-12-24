@@ -104,7 +104,7 @@ export function MessagesPage() {
 
       <form
         onSubmit={applyFilters}
-        className="grid gap-3 rounded-card border border-line bg-panel p-4 md:grid-cols-[1fr_auto_auto_auto_auto]"
+        className="grid gap-3 rounded-card border border-line bg-panel p-4 shadow-soft md:grid-cols-[1fr_auto_auto_auto_auto]"
       >
         <input
           type="search"
@@ -176,8 +176,8 @@ export function MessagesPage() {
                 return (
                   <li
                     key={message.id}
-                    className={`rounded-card border bg-panel ${
-                      message.is_read ? 'border-line' : 'border-accent/30'
+                    className={`rounded-card border bg-panel shadow-soft transition-colors hover:border-accent/35 ${
+                      message.is_read ? 'border-line' : 'border-accent/40 border-l-4 border-l-accent'
                     }`}
                   >
                     <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:justify-between">

@@ -10,6 +10,26 @@ interface PageViewRow {
   created_at: string;
 }
 
+/** Real project slugs (src/config/projects.ts). Unknown slugs such as
+ * "admin" or "this-page-does-not-exist" are 404/test traffic. */
+const PROJECT_SLUGS = new Set([
+  'earthscape',
+  'physiolens',
+  'karnel-travel-guide',
+  'plantpal',
+  'at-tech-portfolio',
+]);
+
+const KNOWN_PATHS = new Set(['/', '/about', '/skills', '/services', '/projects', '/contact']);
+
+function isCountablePageView(row: PageViewRow): boolean {
+  const path = row.path.length > 1 ? row.path.replace(/\/+$/, '') : row.path;
+  if (path === '/admin' || path.startsWith('/admin/')) return false;
+  if (KNOWN_PATHS.has(path)) return true;
+  const slug = /^\/projects\/([a-z0-9-]+)$/.exec(path)?.[1];
+  return slug !== undefined && PROJECT_SLUGS.has(slug);
+}
+
 function topEntries(counts: Map<string, number>, limit: number): Array<{ label: string; count: number }> {
   return Array.from(counts, ([label, count]) => ({ label, count }))
     .sort((a, b) => b.count - a.count)
@@ -45,14 +65,14 @@ export default async function handler(
     return;
   }
 
-  const data = (rows.data ?? []) as PageViewRow[];
+  const data = ((rows.data ?? []) as PageViewRow[]).filter(isCountablePageView);
   const pathCounts = new Map<string, number>();
   const projectCounts = new Map<string, number>();
   const sessions = new Set<string>();
 
   for (const row of data) {
     pathCounts.set(row.path, (pathCounts.get(row.path) ?? 0) + 1);
-    if (row.project_slug) {
+    if (row.project_slug && PROJECT_SLUGS.has(row.project_slug)) {
       projectCounts.set(row.project_slug, (projectCounts.get(row.project_slug) ?? 0) + 1);
     }
     if (row.session_id) sessions.add(row.session_id);

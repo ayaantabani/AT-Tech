@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import {
   Activity,
   Download,
@@ -14,9 +14,12 @@ import { PageMeta } from '../components/seo/PageMeta';
 import { ApiError, adminFetch, setUnauthorizedHandler } from './lib/api';
 import { cacheAdminVerification, isAdminVerificationCached } from './lib/adminVerification';
 import { isSupabaseConfigured } from './lib/supabase';
+import { useAdminData } from './lib/useAdminData';
+import type { DashboardStats } from './lib/types';
 import { Button } from '../components/ui/Button';
 import { Logo } from '../components/ui/Logo';
 import { ThemeToggle } from '../components/ui/ThemeToggle';
+import { site } from '../config/site';
 import { OverviewPage } from './pages/OverviewPage';
 import { MessagesPage } from './pages/MessagesPage';
 import { DownloadsPage } from './pages/DownloadsPage';
@@ -30,75 +33,175 @@ const ADMIN_NAV = [
   { to: '/admin/analytics', label: 'Analytics', end: false, Icon: Activity },
 ] as const;
 
+const PAGE_TITLES: Record<string, string> = {
+  '/admin': 'Overview',
+  '/admin/messages': 'Messages',
+  '/admin/downloads': 'Downloads',
+  '/admin/analytics': 'Analytics',
+};
+
 function AdminFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-canvas">
-      <div className="container-shell flex min-h-screen items-center justify-center py-24">
+    <div className="relative min-h-screen bg-canvas">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-accent/[0.08] to-transparent"
+      />
+      <div className="absolute right-5 top-5 z-10 sm:right-8">
+        <ThemeToggle />
+      </div>
+      <div className="container-shell relative flex min-h-screen items-center justify-center py-24">
         {children}
       </div>
     </div>
   );
 }
 
-function AdminHeader() {
-  const { session, signOut } = useAdminAuth();
-
+function AdminIdentity({ compact = false }: { compact?: boolean }) {
+  const { session } = useAdminAuth();
   return (
-    <header className="border-b border-line bg-panel/60 backdrop-blur">
-      <div className="container-shell flex h-[72px] items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <Logo />
-          <span className="hidden rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-accent sm:inline-flex">
+    <div className="flex min-w-0 items-center gap-3">
+      <img
+        src={site.profile.image}
+        alt=""
+        className="h-10 w-10 shrink-0 rounded-full border border-accent/30 object-cover"
+        loading="lazy"
+      />
+      <div className={cn('min-w-0', compact && 'hidden md:block')}>
+        <p className="flex items-center gap-2 truncate text-sm font-semibold text-content">
+          {site.owner}
+          <span className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-accent">
             Admin
           </span>
+        </p>
+        <p className="truncate text-[11px] text-muted">{session?.user.email}</p>
+      </div>
+    </div>
+  );
+}
+
+function AdminSidebar({ unreadMessages }: { unreadMessages: number | null }) {
+  const { signOut } = useAdminAuth();
+
+  return (
+    <aside className="border-b border-line bg-panel/70 backdrop-blur lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r">
+      <div className="flex items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-6 lg:py-6">
+        <Logo withTagline />
+        <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-accent lg:hidden">
+          Admin
+        </span>
+      </div>
+
+      <nav aria-label="Admin navigation" className="px-3 pb-3 sm:px-6 lg:flex-1 lg:px-4 lg:pb-0">
+        <p className="hidden px-3 pb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted lg:block">
+          Dashboard
+        </p>
+        <ul className="flex gap-1 overflow-x-auto no-scrollbar lg:flex-col lg:overflow-visible">
+          {ADMIN_NAV.map((item) => (
+            <li key={item.to} className="shrink-0 lg:shrink">
+              <NavLink
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  cn(
+                    'relative flex items-center gap-3 rounded-btn px-3.5 py-2.5 text-[13.5px] font-medium transition-colors',
+                    isActive
+                      ? 'bg-accent/10 text-accent'
+                      : 'text-muted hover:bg-raised hover:text-content',
+                  )
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute left-0 top-1/2 hidden h-5 w-0.5 -translate-y-1/2 rounded-full bg-accent lg:block',
+                        isActive ? 'opacity-100' : 'opacity-0',
+                      )}
+                    />
+                    <item.Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="flex-1">{item.label}</span>
+                    {item.label === 'Messages' &&
+                    unreadMessages !== null &&
+                    unreadMessages > 0 ? (
+                      <span
+                        aria-label={`${unreadMessages} unread messages`}
+                        className="min-w-5 rounded-full bg-accent px-1.5 py-0.5 text-center font-mono text-[10px] font-semibold leading-none text-accent-ink"
+                      >
+                        {unreadMessages > 99 ? '99+' : unreadMessages}
+                      </span>
+                    ) : null}
+                  </>
+                )}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="hidden border-t border-line p-4 lg:block">
+        <div className="rounded-card border border-line bg-canvas/60 p-4">
+          <AdminIdentity />
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <Link
+              to="/"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-btn border border-line bg-panel px-3 text-[12.5px] font-medium text-content transition-colors hover:border-accent/40 hover:text-accent"
+            >
+              View site
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Button variant="secondary" size="sm" onClick={() => void signOut()}>
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              Sign out
+            </Button>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="hidden max-w-[180px] truncate text-xs text-muted lg:block">
-            {session?.user.email}
-          </span>
+      </div>
+    </aside>
+  );
+}
+
+function AdminTopBar() {
+  const { signOut } = useAdminAuth();
+  const { pathname } = useLocation();
+  const title = PAGE_TITLES[pathname] ?? 'Overview';
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur">
+      <div className="mx-auto flex h-[72px] w-full max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
+        <div className="min-w-0">
+          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-accent">
+            AT Tech · Admin
+          </p>
+          <h1 className="truncate font-display text-xl font-semibold tracking-[-0.02em] text-content">
+            {title}
+          </h1>
+        </div>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="hidden xl:block">
+            <AdminIdentity compact />
+          </div>
           <ThemeToggle />
           <Link
             to="/"
-            className="hidden h-10 items-center gap-1.5 rounded-btn border border-line bg-panel px-3.5 text-[13px] font-medium text-content transition-colors hover:border-accent/40 hover:text-accent sm:inline-flex"
+            className="hidden h-10 items-center gap-1.5 rounded-btn border border-line bg-panel px-3.5 text-[13px] font-medium text-content transition-colors hover:border-accent/40 hover:text-accent sm:inline-flex lg:hidden"
           >
             View site
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-          <Button variant="secondary" size="sm" onClick={() => void signOut()}>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="lg:hidden"
+            onClick={() => void signOut()}
+          >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Sign out</span>
           </Button>
         </div>
       </div>
     </header>
-  );
-}
-
-function AdminNav() {
-  return (
-    <nav aria-label="Admin navigation" className="mt-6 overflow-x-auto no-scrollbar">
-      <ul className="flex min-w-max gap-1 rounded-card border border-line bg-panel p-1.5">
-        {ADMIN_NAV.map((item) => (
-          <li key={item.to}>
-            <NavLink
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                cn(
-                  'inline-flex items-center gap-2 rounded-btn px-3.5 py-2 text-[13px] font-medium transition-colors',
-                  isActive
-                    ? 'bg-accent text-accent-ink'
-                    : 'text-muted hover:bg-raised hover:text-content',
-                )
-              }
-            >
-              <item.Icon className="h-3.5 w-3.5" aria-hidden="true" />
-              {item.label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }
 
@@ -158,6 +261,11 @@ function AdminAccessGate({ children }: { children: ReactNode }) {
 
 function AdminDashboard() {
   const { session, signOut } = useAdminAuth();
+  const { pathname } = useLocation();
+  // Reuses the Overview stats endpoint (30s cache) for the unread badge.
+  const { state: statsState, reload: reloadStats } =
+    useAdminData<DashboardStats>('/api/admin/stats');
+  const firstPathRef = useRef(true);
 
   useEffect(() => {
     setUnauthorizedHandler(() => {
@@ -166,12 +274,25 @@ function AdminDashboard() {
     return () => setUnauthorizedHandler(null);
   }, [signOut]);
 
+  // Keep the unread badge fresh after moving between admin pages
+  // (e.g. after marking messages read), without refetching on first load.
+  useEffect(() => {
+    if (firstPathRef.current) {
+      firstPathRef.current = false;
+      return;
+    }
+    reloadStats();
+  }, [pathname, reloadStats]);
+
+  const unreadMessages =
+    statsState.status === 'ready' ? statsState.data.totals.unreadMessages : null;
+
   return (
-    <div className="min-h-screen bg-canvas">
-      <AdminHeader />
-      <div className="container-shell py-8">
-        <AdminNav />
-        <div className="mt-8">
+    <div className="min-h-screen bg-canvas text-content lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
+      <AdminSidebar unreadMessages={unreadMessages} />
+      <div className="min-w-0">
+        <AdminTopBar />
+        <main className="mx-auto w-full max-w-[1240px] px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
           <AdminAccessGate key={session?.user.id ?? 'signed-out'}>
             <Routes>
               <Route index element={<OverviewPage />} />
@@ -181,7 +302,7 @@ function AdminDashboard() {
               <Route path="*" element={<Navigate to="/admin" replace />} />
             </Routes>
           </AdminAccessGate>
-        </div>
+        </main>
       </div>
     </div>
   );

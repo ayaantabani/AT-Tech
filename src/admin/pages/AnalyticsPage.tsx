@@ -22,7 +22,7 @@ export function AnalyticsPage() {
     <div className="space-y-8">
       <SectionTitle
         title="Analytics"
-        description="First-party, privacy-conscious traffic data. No fingerprinting, no raw IP addresses, no personal data."
+        description="First-party, privacy-conscious traffic data. Admin, 404, and test paths are excluded. No fingerprinting, no raw IP addresses, no personal data."
       />
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -66,7 +66,7 @@ export function AnalyticsPage() {
         />
       </div>
 
-      <p className="rounded-card border border-line bg-panel/60 p-4 text-[11px] leading-relaxed text-muted">
+      <p className="rounded-card border border-line bg-panel/60 p-4 text-[11px] leading-relaxed text-muted shadow-soft">
         Privacy notice: this portfolio records anonymous page views, project page views, and ZIP
         download events. It stores a random per-tab session id, the requested path, and a
         timestamp. It does not store IP addresses, names, email addresses, or precise locations,

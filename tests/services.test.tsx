@@ -28,6 +28,12 @@ describe('services page', () => {
     }
   });
 
+  it('gives every enabled service technology tags', () => {
+    for (const service of services.filter((item) => item.enabled)) {
+      expect(service.technologies.length, service.title).toBeGreaterThan(0);
+    }
+  });
+
   it('explains the six-step working process', () => {
     renderRoute('/services');
 

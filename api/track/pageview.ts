@@ -52,6 +52,26 @@ export default async function handler(
   }
 
   const projectSlug = readText(body, 'projectSlug');
+
+  // Never record admin, 404, or test paths (e.g. /admin,
+  // /projects/admin, /projects/this-page-does-not-exist).
+  const KNOWN_PATHS = new Set(['/', '/about', '/skills', '/services', '/projects', '/contact']);
+  const PROJECT_SLUGS = new Set([
+    'earthscape',
+    'physiolens',
+    'karnel-travel-guide',
+    'plantpal',
+    'at-tech-portfolio',
+  ]);
+  const cleanPath = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  const slugFromPath = /^\/projects\/([a-z0-9-]+)$/.exec(cleanPath)?.[1];
+  const trackable =
+    KNOWN_PATHS.has(cleanPath) ||
+    (slugFromPath !== undefined && PROJECT_SLUGS.has(slugFromPath));
+  if (!trackable) {
+    sendData(res, 200, { recorded: false });
+    return;
+  }
   const sessionId = validateSessionId(body.sessionId);
 
   const supabase = getServiceClient();
@@ -62,7 +82,7 @@ export default async function handler(
 
   const { error } = await supabase.from('page_views').insert({
     path,
-    project_slug: projectSlug || null,
+    project_slug: slugFromPath && projectSlug === slugFromPath ? projectSlug : slugFromPath ?? null,
     session_id: sessionId,
   });
 

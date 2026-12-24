@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Download, FileDown, Inbox } from 'lucide-react';
+import { Clock, Download, FileDown, FolderGit2, Inbox, Trophy } from 'lucide-react';
 import {
   Badge,
   BarChart,
@@ -93,7 +93,7 @@ export function DownloadsPage() {
         </p>
       ) : null}
 
-      <div className="grid gap-3 rounded-card border border-line bg-panel p-4 sm:grid-cols-[1fr_auto_auto_auto]">
+      <div className="grid gap-3 rounded-card border border-line bg-panel p-4 shadow-soft sm:grid-cols-[1fr_auto_auto_auto]">
         <select
           className="field"
           aria-label="Project filter"
@@ -153,10 +153,12 @@ export function DownloadsPage() {
                   ? `${formatNumber(state.data.summary.mostPopular.count)} events`
                   : 'No events in this range'
               }
+              icon={Trophy}
             />
             <StatCard
               label="Projects with downloads"
               value={state.data.summary.byProject.length}
+              icon={FolderGit2}
             />
             <StatCard
               label="Latest event"
@@ -165,6 +167,7 @@ export function DownloadsPage() {
                   ? formatDate(state.data.downloads[0].created_at)
                   : 'None yet'
               }
+              icon={Clock}
             />
           </div>
 
@@ -202,10 +205,10 @@ export function DownloadsPage() {
                 icon={Inbox}
               />
             ) : (
-              <div className="overflow-x-auto rounded-card border border-line bg-panel">
+              <div className="overflow-x-auto rounded-card border border-line bg-panel shadow-soft">
                 <table className="w-full text-left text-[13px]">
                   <caption className="sr-only">Download events</caption>
-                  <thead className="border-b border-line bg-canvas/40 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+                  <thead className="border-b border-line bg-raised/70 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
                     <tr>
                       <th scope="col" className="px-4 py-3">Project</th>
                       <th scope="col" className="px-4 py-3">Date</th>
@@ -215,7 +218,7 @@ export function DownloadsPage() {
                   </thead>
                   <tbody className="divide-y divide-line/70">
                     {state.data.downloads.map((row) => (
-                      <tr key={row.id}>
+                      <tr key={row.id} className="transition-colors hover:bg-raised/50">
                         <td className="px-4 py-3 font-medium">{row.project_name}</td>
                         <td className="px-4 py-3 text-muted">{row.created_at.slice(0, 10)}</td>
                         <td className="px-4 py-3 font-mono text-[11px] text-muted">

@@ -1,4 +1,4 @@
-import { Download, Eye, Mail, Trophy } from 'lucide-react';
+import { CalendarDays, CalendarRange, Download, Eye, Mail, MailOpen, Trophy } from 'lucide-react';
 import {
   BarChart,
   ErrorBlock,
@@ -35,13 +35,13 @@ export function OverviewPage() {
           label="Downloads today"
           value={formatNumber(totals.downloadsToday)}
           hint="UTC day"
-          icon={Download}
+          icon={CalendarDays}
         />
         <StatCard
           label="Downloads this month"
           value={formatNumber(totals.downloadsThisMonth)}
           hint="UTC month"
-          icon={Download}
+          icon={CalendarRange}
         />
         <StatCard
           label="Contact messages"
@@ -51,7 +51,7 @@ export function OverviewPage() {
         <StatCard
           label="Unread messages"
           value={formatNumber(totals.unreadMessages)}
-          icon={Mail}
+          icon={MailOpen}
         />
         <StatCard
           label="Website visits"
@@ -96,7 +96,7 @@ export function OverviewPage() {
         />
       </div>
 
-      <section className="rounded-card border border-line bg-panel p-5">
+      <section className="rounded-card border border-line bg-panel p-5 shadow-soft sm:p-6">
         <h3 className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
           Recent activity
         </h3>
@@ -110,7 +110,7 @@ export function OverviewPage() {
                 className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-line bg-raised text-muted">
+                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
                     {item.type === 'download' ? (
                       <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     ) : (

@@ -49,12 +49,22 @@ describe('project cards', () => {
     );
   });
 
-  it('shows no fake links for a project without destinations', () => {
-    renderCard(projectBySlug('at-tech-portfolio'));
+  it('shows the live AT Tech Portfolio with a real preview and real links', () => {
+    const project = projectBySlug('at-tech-portfolio');
+    renderCard(project);
 
-    expect(screen.queryByRole('link', { name: /github repository/i })).not.toBeInTheDocument();
+    expect(project.image).toBe('/og-image.png');
+    expect(screen.getByRole('img', { name: /AT Tech portfolio website preview/i })).toBeInTheDocument();
+    expect(screen.queryByText(/preview placeholder/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /github repository/i })).toHaveAttribute(
+      'href',
+      'https://github.com/ayaantabani/AT-Tech',
+    );
+    expect(screen.getByRole('link', { name: /live demo/i })).toHaveAttribute(
+      'href',
+      'https://at-tech-portfolio.vercel.app/',
+    );
     expect(screen.queryByRole('link', { name: /download zip/i })).not.toBeInTheDocument();
-    expect(screen.getByText('GitHub coming soon')).toBeInTheDocument();
   });
 
   it('renders a live demo link only when one is configured', () => {
