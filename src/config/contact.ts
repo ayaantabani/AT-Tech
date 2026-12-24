@@ -5,9 +5,9 @@
 export const projectTypes = [
   'General inquiry',
   'Website development',
-  'Web application',
-  'Admin dashboard / CRM',
-  'Business management system',
+  'Portfolio website',
+  'Landing page',
+  'React / frontend development',
   'Bug fixing / improvements',
   'Website maintenance',
   'Technical consultation',

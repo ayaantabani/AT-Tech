@@ -18,7 +18,7 @@ const selectedSkillNames = Array.from(
 ).slice(0, 10);
 
 export function HomePage() {
-  const featuredProject = publicProjects.find((project) => project.featured) ?? publicProjects[0];
+  const featuredProjects = publicProjects.filter((project) => project.featured).slice(0, 4);
   const featuredServices = services.filter((service) => service.enabled).slice(0, 3);
 
   return (
@@ -91,7 +91,7 @@ export function HomePage() {
               index="02"
               eyebrow="Featured Projects"
               title="Selected work, built around real needs."
-              description="A closer look at what I have built. Status labels reflect the current stage - nothing is described as complete until it has been verified."
+              description="A closer look at the projects I present and maintain under AT Tech, with honest role and credit notes on each one."
               headingId="home-projects-heading"
             />
             <Link
@@ -102,10 +102,14 @@ export function HomePage() {
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
-          {featuredProject ? (
-            <Reveal className="mt-10 max-w-3xl sm:mt-12">
-              <ProjectCard project={featuredProject} />
-            </Reveal>
+          {featuredProjects.length > 0 ? (
+            <div className="mt-10 grid gap-4 sm:mt-12 lg:grid-cols-2">
+              {featuredProjects.map((project, index) => (
+                <Reveal key={project.id} delay={index * 50} className="h-full">
+                  <ProjectCard project={project} />
+                </Reveal>
+              ))}
+            </div>
           ) : (
             <p className="mt-10 rounded-card border border-dashed border-line bg-panel p-8 text-sm text-muted">
               Public projects will be listed here as they are approved for display.

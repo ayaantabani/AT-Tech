@@ -115,7 +115,7 @@ export const services: Service[] = [
     technologies: ['Node.js', 'FastAPI', 'MongoDB'],
     icon: 'api',
     availability: 'on-request',
-    enabled: true,
+    enabled: false,
   },
   {
     id: 'full-stack-web-application-development',
@@ -130,7 +130,7 @@ export const services: Service[] = [
     technologies: ['React', 'TypeScript', 'Node.js', 'MongoDB'],
     icon: 'layers',
     availability: 'on-request',
-    enabled: true,
+    enabled: false,
   },
   {
     id: 'admin-dashboard-development',
@@ -145,7 +145,7 @@ export const services: Service[] = [
     technologies: ['React', 'TypeScript', 'MongoDB'],
     icon: 'dashboard',
     availability: 'on-request',
-    enabled: true,
+    enabled: false,
   },
   {
     id: 'crm-development',
@@ -160,7 +160,7 @@ export const services: Service[] = [
     technologies: ['React', 'Node.js', 'MongoDB'],
     icon: 'users',
     availability: 'on-request',
-    enabled: true,
+    enabled: false,
   },
   {
     id: 'business-management-systems',
@@ -175,7 +175,7 @@ export const services: Service[] = [
     technologies: ['React', 'TypeScript', 'Node.js', 'MongoDB'],
     icon: 'briefcase',
     availability: 'on-request',
-    enabled: true,
+    enabled: false,
   },
   {
     id: 'inventory-management-systems',
@@ -190,7 +190,7 @@ export const services: Service[] = [
     technologies: ['React', 'Node.js', 'MongoDB'],
     icon: 'briefcase',
     availability: 'on-request',
-    enabled: true,
+    enabled: false,
   },
   {
     id: 'data-management-applications',
@@ -205,7 +205,7 @@ export const services: Service[] = [
     technologies: ['React', 'TypeScript', 'MongoDB'],
     icon: 'database',
     availability: 'on-request',
-    enabled: true,
+    enabled: false,
   },
   {
     id: 'database-design-and-integration',
@@ -220,7 +220,7 @@ export const services: Service[] = [
     technologies: ['MongoDB', 'Node.js'],
     icon: 'database',
     availability: 'on-request',
-    enabled: true,
+    enabled: false,
   },
   {
     id: 'api-integration',
@@ -315,7 +315,7 @@ export const services: Service[] = [
 ];
 
 export const servicesNote =
-  'Availability is discussed and confirmed for each service before any work is agreed. Scope, delivery expectations, and pricing are agreed in writing first.';
+  'Availability is discussed and confirmed for each service before any work is agreed. Scope, delivery expectations, and pricing are agreed in writing first. You can also hire me on Fiverr: fiverr.com/ayaantabani781';
 
 export const availabilityLabels = {
   available: 'Available',

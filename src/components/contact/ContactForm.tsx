@@ -23,6 +23,7 @@ import { cn } from '../../utils/cn';
 export interface ContactInquiry {
   subject: string;
   key: string;
+  projectType?: string;
 }
 
 interface ContactFormProps {
@@ -47,11 +48,11 @@ type FormStatus =
   | { kind: 'mailto'; mailtoUrl: string }
   | { kind: 'error'; message: string };
 
-const initialValues = (subject = ''): ContactValues => ({
+const initialValues = (subject = '', projectType = ''): ContactValues => ({
   name: '',
   email: '',
   subject,
-  projectType: '',
+  projectType,
   budget: '',
   message: '',
 });
@@ -92,7 +93,7 @@ export function ContactForm({
   const resolvedEmail = email ?? site.contact.email;
   const emailIsPlaceholder = isPlaceholderEmail(resolvedEmail);
 
-  const [values, setValues] = useState<ContactValues>(() => initialValues(inquiry?.subject));
+  const [values, setValues] = useState<ContactValues>(() => initialValues(inquiry?.subject, inquiry?.projectType));
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<FormStatus>({ kind: 'idle' });
   const [isSubmitting, setIsSubmitting] = useState(false);

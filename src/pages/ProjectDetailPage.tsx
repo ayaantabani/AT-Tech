@@ -134,6 +134,16 @@ export function ProjectDetailPage() {
                 <p className="mt-4 text-[15px] leading-relaxed text-muted">
                   {project.description}
                 </p>
+                {project.role ? (
+                  <div className="mt-5 rounded-card border border-accent/25 bg-accent/[0.05] p-5">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-accent">
+                      My role / contribution
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-content/85">
+                      {project.role}
+                    </p>
+                  </div>
+                ) : null}
                 <div className="mt-5 rounded-card border border-line bg-panel p-5">
                   <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
                     Purpose
@@ -333,7 +343,7 @@ export function ProjectDetailPage() {
                 <div className="flex items-center justify-between gap-4 border-b border-line/70 pb-3">
                   <dt className="text-muted">Repository</dt>
                   <dd className="text-right font-medium text-content">
-                    {project.repositoryNote ?? 'Not published'}
+                    {project.repositoryNote ?? 'See repository'}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4 border-b border-line/70 pb-3">
@@ -353,7 +363,7 @@ export function ProjectDetailPage() {
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-muted">Live demo</dt>
                   <dd className="font-medium text-content">
-                    {project.links.live ? 'Available' : 'Not published'}
+                    {project.links.live ? 'Available' : 'No live demo yet'}
                   </dd>
                 </div>
               </dl>
