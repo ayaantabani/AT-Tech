@@ -1,11 +1,12 @@
 export const about = {
   eyebrow: 'About',
-  title: 'A developer focused on useful, well-built software.',
+  title: 'Ayaan Tabani - a developer focused on useful, well-built software.',
   intro:
-    "I'm Ayaan Tabani, a Software Developer based in Karachi, Pakistan, and an ADSE Semester 6 student at Aptech. I'm not currently employed - AT Tech is my personal brand, and I build personal projects under it while I study.",
+    "I'm Ayaan Tabani, a Software Developer based in Karachi, Pakistan, and an ADSE Semester 6 student at Aptech. I'm not currently employed - AT Tech is my personal brand, and I build personal projects under it while I study. I'm open to freelance inquiries through Fiverr and this site.",
   paragraphs: [
-    'My work is centered on practical web development: understanding a real requirement, shaping it into a clear interface, and building it with a maintainable front end and a sensible data layer. I work mainly with React and TypeScript, and with Node.js and MongoDB on the server side.',
-    "I'm continuing to strengthen my full-stack and product-development skills. My goal is simple: turn real requirements into software that people can use with confidence, and keep improving it after launch.",
+    'My work covers the technologies used across my projects: React and TypeScript web applications with Tailwind CSS and Supabase, ASP.NET Core and C# applications with SQL Server, Flutter mobile apps backed by PHP and MySQL REST APIs, and Python data dashboards and computer-vision prototypes with Streamlit, Plotly, OpenCV, and MediaPipe.',
+    'This portfolio is my own project, built with React, TypeScript, Vite, and Tailwind CSS. The other projects presented here are repositories I maintain and organize under AT Tech, with their original author and team credits kept clearly on each project page - I would rather be honest about my role than claim work that is not mine.',
+    "I'm continuing to strengthen my full-stack and product-development skills, and I'm currently learning C++ with a practical, project-first approach. My goal is simple: turn real requirements into software that people can use with confidence, and keep improving it after launch.",
   ],
   focus: [
     {
@@ -14,15 +15,15 @@ export const about = {
     },
     {
       title: 'Full-stack foundations',
-      description: 'Working with Node.js and MongoDB alongside modern front-end tooling.',
+      description: 'ASP.NET Core, PHP, and Supabase backends with SQL Server, MySQL, and MongoDB data.',
+    },
+    {
+      title: 'Mobile and data projects',
+      description: 'Flutter apps, Python dashboards, and computer-vision prototypes from real project work.',
     },
     {
       title: 'Practical products',
       description: 'Turning requirements into usable software, one focused iteration at a time.',
-    },
-    {
-      title: 'Privacy-conscious design',
-      description: 'Interested in systems that respect user data and keep ownership clear.',
     },
   ],
   principles: [
@@ -37,6 +38,11 @@ export const about = {
         'Interfaces and features should earn their place by helping someone get real work done.',
     },
     {
+      title: 'Honest credits',
+      description:
+        'My own work is labelled as mine, and maintained project repositories keep their original author credits.',
+    },
+    {
       title: 'Keep learning deliberately',
       description:
         'I document what I learn, refine my process, and stay honest about what is still in progress.',
@@ -46,12 +52,12 @@ export const about = {
     {
       title: 'Programming education',
       description:
-        'Formal study of software development fundamentals at Aptech (ADSE), alongside completed intermediate education.',
+        'ADSE (Advanced Diploma in Software Engineering) at Aptech, currently in Semester 6, after matriculation and intermediate in Computer Science.',
     },
     {
       title: 'Software development practice',
       description:
-        'Applying what I learn to real interfaces, data handling, and full-stack experiments rather than only exercises.',
+        'Applying what I learn across web, mobile, and data projects: React, ASP.NET Core, Flutter, PHP, and Python.',
     },
     {
       title: 'Personal projects',
@@ -59,9 +65,9 @@ export const about = {
         'Building my own tools and this portfolio to practice architecture, accessibility, and quality checks.',
     },
     {
-      title: 'Continuous learning',
+      title: 'Currently learning',
       description:
-        'Deepening my knowledge of full-stack architecture, AI-assisted workflows, and production-quality testing.',
+        'C++ with a project-first approach, plus deeper machine-learning and data-visualization skills.',
     },
   ],
 } as const;

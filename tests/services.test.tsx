@@ -18,7 +18,7 @@ describe('services page', () => {
     renderRoute('/services');
 
     const enabled = services.filter((service) => service.enabled);
-    expect(enabled).toHaveLength(12);
+    expect(enabled).toHaveLength(20);
     expect(screen.getAllByRole('article')).toHaveLength(enabled.length);
 
     for (const service of enabled) {

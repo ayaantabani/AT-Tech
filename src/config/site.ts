@@ -11,16 +11,16 @@ export const site = {
   owner: 'Ayaan Tabani',
   role: 'Software Developer',
   initials: 'AT',
-  title: 'AT Tech - Ayaan Tabani | Software Developer',
+  title: 'Ayaan Tabani | Software Developer - AT Tech',
   description:
-    'AT Tech is the professional portfolio of Ayaan Tabani, a Software Developer building modern web applications and practical software solutions with React, TypeScript, Node.js, and MongoDB.',
+    'Ayaan Tabani is a Software Developer in Karachi, Pakistan, building web, mobile, and data projects with React, TypeScript, ASP.NET Core, Flutter, PHP, and Python under his personal brand AT Tech.',
   url: 'https://at-tech-portfolio.vercel.app/',
   availability: 'Open to freelance inquiries',
   hero: {
-    eyebrow: 'AT Tech / Software Development',
+    eyebrow: 'Ayaan Tabani / AT Tech',
     heading: 'Building Digital Experiences That Matter.',
     intro:
-      "I'm Ayaan Tabani, a Software Developer focused on building modern web applications and practical software solutions.",
+      "I'm Ayaan Tabani, a Software Developer and Aptech ADSE Semester 6 student building web, mobile, and data projects under my personal brand, AT Tech.",
     support:
       'Clear interfaces, dependable code, and software designed around real needs.',
   },
@@ -37,7 +37,7 @@ export const site = {
   profile: {
     name: 'Ayaan Tabani',
     image: 'https://avatars.githubusercontent.com/u/232192913?v=4',
-    alt: 'Ayaan Tabani, Software Developer at AT Tech',
+    alt: 'Ayaan Tabani, Software Developer',
     isPlaceholder: false,
   },
 } as const;
@@ -54,7 +54,7 @@ export const navigation: NavItem[] = [
 /** Footer navigation repeats the main pages without the Home duplicate. */
 export const footerNavigation: NavItem[] = navigation;
 
-/** Helper for page titles: `pageTitle('About')` -> 'About | AT Tech'. */
+/** Helper for page titles: `pageTitle('About')` -> 'About | Ayaan Tabani'. */
 export function pageTitle(label?: string): string {
-  return label ? `${label} | ${site.brand}` : site.title;
+  return label ? `${label} | ${site.owner}` : site.title;
 }

@@ -13,14 +13,16 @@ function renderRoute(path: string) {
 }
 
 describe('skills page', () => {
-  it('lists the four confirmed categories with their technologies', () => {
+  it('lists the confirmed categories with their technologies', () => {
     renderRoute('/skills');
 
     const expected: Record<string, string[]> = {
-      'Frontend Development': ['React', 'TypeScript', 'Tailwind CSS'],
-      'Backend Development': ['Node.js', 'Laravel', 'PHP', 'MongoDB'],
-      'Programming Languages': ['Java', 'Python', 'JavaScript', 'C++'],
-      'Data & Machine Learning': ['Hadoop', 'Machine Learning', 'Tableau'],
+      'Frontend Development': ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3', 'Vite', 'Razor'],
+      'Backend Development': ['ASP.NET Core', 'C#', 'PHP', 'Laravel', 'Node.js', 'Python', 'REST API'],
+      'Mobile Development': ['Flutter', 'Dart'],
+      Databases: ['MySQL', 'SQL Server', 'Supabase', 'MongoDB'],
+      'Data & AI': ['Streamlit', 'Plotly', 'pandas', 'NumPy', 'Hadoop', 'OpenCV', 'MediaPipe', 'Dash', 'Machine Learning', 'Tableau'],
+      'Languages & Tools': ['Java', 'C++', 'Git', 'GitHub'],
     };
 
     expect(skills.map((category) => category.title)).toEqual(Object.keys(expected));
@@ -42,7 +44,7 @@ describe('skills page', () => {
       .flatMap((category) => category.items)
       .filter((item) => item.status === 'learning')
       .map((item) => item.name);
-    expect(learning.sort()).toEqual(['C++', 'Hadoop', 'Machine Learning', 'Tableau']);
+    expect(learning.sort()).toEqual(['C++', 'Machine Learning', 'Tableau']);
 
     for (const name of learning) {
       const heading = screen.getByRole('heading', { level: 4, name });
@@ -81,7 +83,7 @@ describe('skills page', () => {
   it('does not treat pip as a programming language', () => {
     renderRoute('/skills');
 
-    const languages = skills.find((category) => category.id === 'languages');
+    const languages = skills.find((category) => category.id === 'languages-tools');
     expect(languages?.items.map((item) => item.name)).not.toContain('pip');
     expect(screen.queryByRole('heading', { level: 4, name: 'pip' })).not.toBeInTheDocument();
   });

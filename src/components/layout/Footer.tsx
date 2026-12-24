@@ -22,8 +22,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Logo withTagline />
             <p className="mt-5 text-sm leading-relaxed text-muted">
-              The professional portfolio of Ayaan Tabani - building modern web applications and
-              practical software solutions.
+              Ayaan Tabani - Software Developer in Karachi, Pakistan, building web, mobile, and data projects under AT Tech.
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-canvas/50 px-3 py-1.5 text-[11px] text-muted">
               <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -84,7 +83,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-line py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            {'© '}{year}{' AT Tech. All rights reserved. Created by Ayaan Tabani.'}
+            {'© '}{year}{' Ayaan Tabani (AT Tech). All rights reserved.'}
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p>Built with React, TypeScript &amp; Tailwind CSS.</p>

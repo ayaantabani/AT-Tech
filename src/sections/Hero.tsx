@@ -55,7 +55,7 @@ export function Hero() {
             </div>
 
             <p className="eyebrow hero-enter mt-9" style={enterDelay(80)}>
-              AT Tech <span className="mx-1.5 text-line">/</span> Software Development
+              Ayaan Tabani <span className="mx-1.5 text-line">/</span> AT Tech
             </p>
 
             <h1

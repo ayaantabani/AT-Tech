@@ -24,13 +24,13 @@ export function Logo({ className, withTagline = false, onNavigate }: LogoProps) 
       </span>
       <span className="flex flex-col">
         <span className="font-display text-[17px] font-semibold leading-none tracking-[-0.02em] text-content">
-          {site.brand}
+          {site.owner}
         </span>
         {withTagline ? (
           <>
             {' '}
             <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
-              {site.role}
+              {site.brand} · {site.role}
             </span>
           </>
         ) : null}{' '}

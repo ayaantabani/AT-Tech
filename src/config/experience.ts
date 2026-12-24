@@ -18,7 +18,8 @@ export const experience: ExperienceRecord[] = [
       'I am not currently employed. While completing my ADSE diploma at Aptech (Semester 6), I build personal projects under my own brand, AT Tech - including this portfolio.',
     highlights: [
       'Designing and building responsive web interfaces with React and TypeScript.',
-      'Working with Node.js and MongoDB for server-side and data features.',
+      'Working across ASP.NET Core, PHP/MySQL, Flutter, and Python project stacks.',
+      'Maintaining project repositories with honest role and original-credit notes.',
       'Practicing testing, accessibility, and code review before calling work complete.',
     ],
   },
