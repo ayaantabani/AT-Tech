@@ -2,7 +2,7 @@ import type { ComponentType, SVGProps } from 'react';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { site } from '../config/site';
-import { getWhatsAppUrl, location, socials } from '../config/social-links';
+import { getWhatsAppUrl, location, socials, whatsapp } from '../config/social-links';
 import { services } from '../config/services';
 import { ContactForm } from '../components/contact/ContactForm';
 import { GitHubIcon, LinkedInIcon } from '../components/ui/BrandIcons';
