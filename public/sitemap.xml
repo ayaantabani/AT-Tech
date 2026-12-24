@@ -1,58 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- GitHub Pages deployment: https://ayaantabani.github.io/AT-Tech/ -->
+<!-- Ayaan Tabani portfolio: https://at-tech-portfolio.vercel.app/ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/</loc>
+    <loc>https://at-tech-portfolio.vercel.app/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/about</loc>
+    <loc>https://at-tech-portfolio.vercel.app/about</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/skills</loc>
+    <loc>https://at-tech-portfolio.vercel.app/skills</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/services</loc>
+    <loc>https://at-tech-portfolio.vercel.app/services</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/projects</loc>
+    <loc>https://at-tech-portfolio.vercel.app/projects</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/projects/earthscape</loc>
+    <loc>https://at-tech-portfolio.vercel.app/projects/earthscape</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/projects/physiolens</loc>
+    <loc>https://at-tech-portfolio.vercel.app/projects/physiolens</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/projects/karnel-travel-guide</loc>
+    <loc>https://at-tech-portfolio.vercel.app/projects/karnel-travel-guide</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/projects/plantpal</loc>
+    <loc>https://at-tech-portfolio.vercel.app/projects/plantpal</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/projects/at-tech-portfolio</loc>
+    <loc>https://at-tech-portfolio.vercel.app/projects/at-tech-portfolio</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ayaantabani.github.io/AT-Tech/contact</loc>
+    <loc>https://at-tech-portfolio.vercel.app/contact</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
