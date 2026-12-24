@@ -39,7 +39,11 @@ function getApiBase(): string {
 }
 
 export function isAnalyticsConfigured(): boolean {
-  return getApiBase().length > 0;
+  // Empty VITE_API_BASE_URL means "same origin" (see .env.example): the
+  // /api/track/* functions are served by the same Vercel deployment, so
+  // analytics is always configured. Treating empty as disabled silently
+  // stopped all page-view/download recording in production.
+  return true;
 }
 
 /** Random per-tab id. It is not linked to any person or device. */
@@ -60,8 +64,7 @@ export function getSessionId(): string | null {
 
 function send(path: string, payload: Record<string, unknown>): void {
   const base = getApiBase();
-  if (!base) return;
-
+  // Empty base = same origin: post to the relative /api/track/* path.
   const url = `${base}${path}`;
   const body = JSON.stringify(payload);
 

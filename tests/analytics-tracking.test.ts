@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isTrackablePath } from '../src/lib/analytics';
+import { isAnalyticsConfigured, isTrackablePath } from '../src/lib/analytics';
 
 describe('analytics path filtering', () => {
   it('tracks known public pages and real project pages', () => {
@@ -15,5 +15,11 @@ describe('analytics path filtering', () => {
     expect(isTrackablePath('/projects/admin')).toBe(false);
     expect(isTrackablePath('/projects/this-page-does-not-exist')).toBe(false);
     expect(isTrackablePath('/this-page-does-not-exist')).toBe(false);
+  });
+
+  it('is configured with an empty API base (same-origin /api/track/*)', () => {
+    // Regression: empty VITE_API_BASE_URL used to disable all tracking,
+    // freezing admin visits/downloads in production.
+    expect(isAnalyticsConfigured()).toBe(true);
   });
 });
